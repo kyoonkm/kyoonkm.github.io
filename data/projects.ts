@@ -62,10 +62,10 @@ export const PROJECTS: Project[] = [
     status: "In progress",
     areas: ["ai"],
     summary:
-      "A benchmark for citation-hallucination detection: 2,526 annotated references across 14 hallucination types and three difficulty tiers, scored against 19 baseline variants. My part was the model sweep and the diagnosis of where it breaks.",
+      "A benchmark for citation-hallucination detection: 2,520 annotated references across 14 hallucination types and three difficulty tiers, scored against 19 baseline variants. My part was the model sweep and the diagnosis of where it breaks.",
     fullDescription:
       'Why a benchmark\n\n' +
-      'The NeurIPS 2025 incident — 53 papers found to contain fabricated citations that had passed peer review — exposed a gap: there was no standard way to measure how well a tool detects a hallucinated reference. HALLMARK is that measurement. 2,526 annotated entries, 14 hallucination types across three difficulty tiers, six sub-tests per entry (DOI resolution, title matching, author consistency, venue verification, field completeness, cross-database agreement), and 19 baseline variants from a DOI-only check to agentic LLMs with tool use.\n\n' +
+      'The NeurIPS 2025 incident — 53 papers found to contain fabricated citations that had passed peer review — exposed a gap: there was no standard way to measure how well a tool detects a hallucinated reference. HALLMARK is that measurement. 2,520 annotated entries, 14 hallucination types across three difficulty tiers, six sub-tests per entry (DOI resolution, title matching, author consistency, venue verification, field completeness, cross-database agreement), and 19 baseline variants from a DOI-only check to agentic LLMs with tool use.\n\n' +
       'Cascade runs beyond the default model\n\n' +
       'The headline result is a two-stage cascade: a database lookup first, then an LLM that diagnoses whatever the database could not resolve. Run on one model family that result is an anecdote, so I ran the cascade on GPT-5.1 and GPT-5.4 alongside the Claude Sonnet configuration, across the dev, test and stress splits. Per-type detection rates (Figure 1) are what the comparison is for: the aggregate numbers sit close together while the failures do not, and the types where a model collapses differ by model.\n\n' +
       'Where the task stops working\n\n' +
