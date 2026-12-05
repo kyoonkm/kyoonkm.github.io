@@ -89,7 +89,11 @@ export interface Work {
   featured?: boolean;
   /** At most 140 characters. */
   summary: string;
-  /** Omit when the work has no public record to open; it renders as plain text. */
+  /**
+   * Where the work opens. A DOI or arXiv id wins over this; it carries the
+   * remaining cases, such as a proceedings volume hosted on Drive. Omit when
+   * there is nothing to open and the row renders as plain text.
+   */
   href?: string;
   sample?: boolean;
 }
@@ -297,11 +301,12 @@ export const WORKS: Work[] = [
     areas: ["society"],
     methods: ["text"],
     venue:
-      "International Postgraduate and Academic Conference, Chung-Ang University, Ritsumeikan University and National Taipei University",
+      "International Postgraduate and Academic Conference, Chung-Ang University, Ritsumeikan University and National Taipei University, 261\u2013266",
     published: "2021-02-19",
     authors: [{ name: "Kayoon Kim", self: true }],
     summary:
       "Which claims South Koreans brought to the national petition platform, and how that repertoire shifted over four years.",
+    href: "https://drive.google.com/file/d/1K9X0KEYzwAyN8TMtcGLvr__DzlE4Nc8w/view?usp=sharing",
   },
   {
     id: "covid-memory",

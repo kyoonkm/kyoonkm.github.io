@@ -110,12 +110,16 @@ function metaParts(w: Work) {
 
 function PublicationRow({ w }: { w: Work }) {
   const meta = metaParts(w);
-  /* A DOI is the version of record, so it wins over a preprint. */
+  /* A DOI is the version of record, so it wins over a preprint, which in turn
+     wins over a hosted copy. The last case is a file rather than a record, so
+     it is named for what it is instead of printing a long opaque URL. */
   const link = w.doi
     ? { url: `https://doi.org/${w.doi}`, text: `doi.org/${w.doi}` }
     : w.arxiv
       ? { url: `https://arxiv.org/abs/${w.arxiv}`, text: `arxiv.org/abs/${w.arxiv}` }
-      : null;
+      : w.href?.startsWith('http')
+        ? { url: w.href, text: 'Proceedings (PDF)' }
+        : null;
 
   return (
     <li id={w.id} className="rn-pub">
