@@ -301,7 +301,7 @@ export const WORKS: Work[] = [
     areas: ["society"],
     methods: ["text"],
     venue:
-      "International Postgraduate and Academic Conference, Chung-Ang University, Ritsumeikan University and National Taipei University, 261\u2013266",
+      "In Proceedings of the 2021 International Postgraduate and Academic Conference, 261\u2013266. Co-hosted by Chung-Ang University, Ritsumeikan University, and National Taipei University",
     published: "2021-02-19",
     authors: [{ name: "Kayoon Kim", self: true }],
     summary:
