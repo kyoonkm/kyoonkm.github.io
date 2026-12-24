@@ -573,7 +573,7 @@ export const PROJECTS: Project[] = [
         "COVID-19 screening clinics by municipality: the number of clinics (left) and clinics per 100,000 residents (right). The capital area is Seoul, Incheon, and Gyeonggi.",
       alt: "Two maps of South Korea shaded by municipality. Per resident, the capital area is among the lightest regions.",
     },
-    thumb: "/images/projects/thumbs/covid_screening.webp",
+    thumb: "/images/projects/thumbs/covid_clinics.webp",
     images: [
       {
         src: "/images/projects/covid_beds.svg",
@@ -715,7 +715,7 @@ export const PROJECTS: Project[] = [
         ],
       },
     ],
-    image: "/images/projects/petitions.webp",
+    image: "/images/projects/petitions_wordcloud.webp",
     figure: {
       width: 1600,
       height: 900,
@@ -724,7 +724,7 @@ export const PROJECTS: Project[] = [
         "Most frequent words in petitions filed under Human Rights/Gender Equality. The largest are 피해자 (victim), 여성 (women), 사건 (incident), 처벌 (punishment), and 성 (sex, gender).",
       alt: "Korean word cloud of petitions in the Human Rights/Gender Equality category.",
     },
-    thumb: "/images/projects/thumbs/petitions.webp",
+    thumb: "/images/projects/thumbs/petitions_wordcloud.webp",
     links: [
       {
         label: "Slides (English)",
