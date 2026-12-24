@@ -265,24 +265,24 @@ export const PROJECTS: Project[] = [
     status: "In progress",
     areas: ["ai", "decisions"],
     summary:
-      "A multi-agent framework where an AI agent advocates for each occupant and negotiates the cabin environment, bridging the gap between rigid automation and human fluidity.",
+      "Each occupant of an automated vehicle gets an AI agent that argues for their preferences, and the agents negotiate the cabin settings together.",
     fullDescription:
-      'Autonomous vehicles handle the road, but not the room. When one passenger wants to sleep (dim lights, silence) while another works (bright lights, conference call), how should systems resolve passenger needs and preference?\n\n' +
-      '- Multi-Agent Negotiation Framework\n' +
-      'I architected a system where each occupant is represented by an AI agent that advocates for their preferences. Using Large Language Models (LLMs), these agents negotiate optimal cabin configurations through natural language reasoning, for example: "Lower volume to 15% for sleeping Passenger A, maintain ambient lighting for reading Passenger B"\n\n' +
-      '- Three-Axis Design Space:\n' +
-      '• User Action: Occupant behaviors (sleeping, reading, working)\n' +
-      '• System Reaction: Vehicle responses (adjust seat, modify climate)\n' +
-      '• Reasoning: AI-generated contextual justifications\n\n' +
-      '- Validation Strategy\n' +
-      'I conducted two-step validation: (1) simulation experiments that tested decision-making in realistic scenarios, and (2) human alignment surveys where participants judge whether the agents’ reasoning aligned with human expectations. The results indicated that the agents proposed reasonable solutions through consensus, with 96% of scenarios accepted by the participants.\n\n' +
-      '- Validated Rationale Analysis\n' +
-      'I developed an NLP pipeline to analyze rationale that users agreed on. I parsed responses into context, setting, and rationale, extracted normalized verb-object phrases from rationales, and clustered them semantically using sentence embeddings and BERTopic. By weighting frequent phrases and filtering generic preference language, I identified the underlying contextual factors (Figure 2).\n\n' +
-      '- Contextual Inquiry (Field Test)\n' +
-      'For real-world, field-test oriented application, I trained a compact in-car decision model in three stages. First, I performed supervised fine-tuning on scenarios that participants accepted (“Yes”) to teach the model to generate structured cabin settings with clear rationales. Next, I applied a Chain-of-Hindsight–style revision step using disagreed (“No”) feedback to learn targeted corrections, and finally used KTO preference alignment on balanced Yes/No labels to shift the model toward outputs that match human acceptability. To evaluate performance, I conducted a field test with interaction design experts at Porsche.\n\n' +
-      'Where this work has gone\n\n' +
-      '• Sim-DSE: Mediating Multi-User Automations in Cars through Simulation-Augmented Decision Space Exploration — AutomotiveUI \'26 Adjunct (Works in Progress), co-first authored with Jan Henry Belz, on the simulation-plus-survey mapping of the decision space into design guidelines.\n' +
-      '• Whose Preferences Survive When LLM Agents Negotiate a Shared Space? — a sole-authored paper in preparation for ACL 2027, on whose preferences survive when the agents negotiate over a shared cabin.' ,
+      'Autonomous vehicles handle the road, but not the room. If one passenger wants to sleep (dim lights, silence) while another works (bright lights, conference call), how should the system decide?\n\n' +
+      'Multi-agent negotiation\n\n' +
+      'I built a system where a large language model (LLM) agent represents each occupant and argues for their preferences. The agents negotiate the cabin settings in natural language, for example: "Lower volume to 15% for sleeping Passenger A, maintain ambient lighting for reading Passenger B."\n\n' +
+      'Three-axis design space\n\n' +
+      '• User action: what occupants are doing (sleeping, reading, working)\n' +
+      '• System reaction: how the vehicle responds (adjust seat, modify climate)\n' +
+      '• Reasoning: the agents\' explanation for that response in context\n\n' +
+      'Validation\n\n' +
+      'I validated the system in two steps. Simulation experiments tested its decisions in realistic scenarios, and a survey asked participants whether the agents\' reasoning matched human expectations. Participants accepted 96% of the scenarios.\n\n' +
+      'Analyzing the accepted rationales\n\n' +
+      'I built an NLP pipeline to analyze the rationales that participants agreed with. It splits each response into context, setting, and rationale, extracts normalized verb-object phrases from the rationales, and clusters them by meaning with sentence embeddings and BERTopic. Weighting frequent phrases and filtering out generic preference language showed which contextual factors lay behind the decisions (figure at the top of this page).\n\n' +
+      'Field test\n\n' +
+      'For use in a real car, I trained a compact decision model in three stages. Supervised fine-tuning on the scenarios participants accepted ("Yes") taught it to generate structured cabin settings with clear rationales. A revision step in the style of Chain-of-Hindsight then used the rejected ("No") scenarios to teach targeted corrections. Finally, KTO preference alignment on balanced Yes/No labels moved its outputs toward what people accept. I evaluated the model in a field test with interaction design experts at Porsche.\n\n' +
+      'Papers\n\n' +
+      '• Sim-DSE: Mediating Multi-User Automations in Cars through Simulation-Augmented Decision Space Exploration. AutomotiveUI \'26 Adjunct (Works in Progress), co-first authored with Jan Henry Belz. It uses simulation and a survey to map the decision space into design guidelines.\n' +
+      '• Whose Preferences Survive When LLM Agents Negotiate a Shared Space? Sole-authored, in preparation for ACL 2027. It asks whose preferences survive when the agents negotiate over a shared cabin.',
     image: "/images/projects/reasoning_cluster.webp",
     thumb: "/images/projects/thumbs/reasoning_cluster.webp",
     images: [
@@ -311,14 +311,12 @@ export const PROJECTS: Project[] = [
     summary:
       "Preferential Bayesian Optimization learns a latent utility function from pairwise human judgements. I tested what happens to it when the human is not rational.",
     fullDescription:
-      'Optimizing with Subjective Preference\n\n' +
-      'Industrial machinery often requires tuning lots of parameters. Expert operators rely on intuition and "feel," which are difficult to quantify and require time and resources. Standard optimization algorithms fail here because there is no clear mathematical objective function to maximize.\n\n' +
-      'The Approach: Preferential Bayesian Optimization (PBO)\n\n' +
-      'At the Bosch Center for Artificial Intelligence (BCAI), I utilized PBO to bridge this gap. The algorithm aims to present two machine settings and simply asks: Which feels better? This pairwise feedback loop allows the AI to construct a latent utility function of the human\'s preferences, iteratively converging on the optimal setting.\n\n' +
-      'The Human Bias\n\n' +
-      'Most PBO research assumes the human is rational. I challenged this assumption. I designed experiments to test algorithmic robustness against cognitive biases.\n\n' +
-      '• Simulating Biases: I introduced simulated experiment representing human biases into the feedback loop.\n' +
-      '• Finding: My results demonstrated that PBO algorithms degrade significantly when the human feedback is inconsistent. This highlights a critical need for "bias-aware" acquisition functions in Human-AI collaboration.',
+      'Tuning by feel\n\n' +
+      'Industrial machinery often has many parameters to tune. Expert operators rely on intuition and "feel," which are hard to quantify and take time and resources. Standard optimization algorithms fail here because there is no clear mathematical objective to maximize.\n\n' +
+      'Asking which setting is better\n\n' +
+      'At the Bosch Center for Artificial Intelligence (BCAI), I used Preferential Bayesian Optimization (PBO) for this problem. The algorithm shows the operator two machine settings and asks which one feels better. From these pairwise answers it builds a latent utility function of the operator\'s preferences and converges step by step on the best setting.\n\n' +
+      'When the human is biased\n\n' +
+      'Most PBO research assumes the human is rational. I tested that assumption by simulating human cognitive biases in the feedback loop. PBO performance degraded significantly when the feedback was inconsistent, so human-AI optimization needs acquisition functions that account for bias.',
     image: "/images/projects/forrester_loop.webp",
     thumb: "/images/projects/thumbs/forrester_loop.webp",
     images: [
@@ -345,16 +343,14 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     areas: ["society", "ai"],
     summary:
-      "A Kalman filter models student engagement as an evolving trajectory rather than a fixed point, identifying at-risk students weeks before they drop out.",
+      "A Kalman filter models each student's engagement as it changes over time and identifies at-risk students weeks before they drop out.",
     fullDescription:
-      'The Problem: STEM Retention\n\n' +
-      'High dropout rates in STEM fields are a persistent issue.\n\n' +
-      'Methodology: Psychometrics + State Estimation\n\n' +
-      'As a Research Assistant at the University of Tübingen Methods Center, I developed a prediction model supported by the Ministry of Education of Baden-Württemberg.\n\n' +
-      '• Kalman Filter: I applied multivariate time-series analysis (specifically Kalman Filters) to model student engagement as an evolving trajectory rather than a fixed point.\n' +
-      '• Latent Variable Integration: The model incorporated psychometric data, latent characteristics such as ability, motivation, and stress levels derived from longitudinal questionnaires.\n\n' +
-      'Impact\n\n' +
-      'The system functions as an early warning, identifying at-risk students weeks before they drop out. This enables educators to deploy timely, personalized interventions.',
+      'The problem\n\n' +
+      'Dropout rates in STEM fields are persistently high. As a Research Assistant at the University of Tübingen Methods Center, I developed a dropout prediction model in a project supported by the Ministry of Education of Baden-Württemberg.\n\n' +
+      'The model\n\n' +
+      'I used multivariate time-series analysis, specifically Kalman filters, to model student engagement as a trajectory that changes over time. The model also includes psychometric data from longitudinal questionnaires: latent characteristics such as ability, motivation, and stress.\n\n' +
+      'What it is for\n\n' +
+      'The model works as an early warning. It identifies at-risk students weeks before they drop out, which gives educators time to offer personalized support.',
     image: "/images/projects/lyra_analysis.webp",
     thumb: "/images/projects/thumbs/lyra_analysis.webp",
     links: [
@@ -374,14 +370,14 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     areas: ["ai"],
     summary:
-      "An automated labeling pipeline that replaced the Data Science team's manual review tagging, wrapped in a tool stakeholders could run themselves.",
+      "An automated labeling pipeline that replaced the Data Science team's manual review tagging, with a web tool that stakeholders could run themselves.",
     fullDescription:
-      'The Operational Bottleneck\n\n' +
-      'KakaoStyle, a leading South Korean e-commerce platform, launched a new feature allowing users to filter reviews by specific clothing attributes like "Fit" and "Length." However, training the underlying model required thousands of labeled reviews. The Data Science team was bogged down by manual data labeling, creating an inefficiency in the product development lifecycle.\n\n' +
-      'The Automated Solution\n\n' +
-      'I identified this workflow gap and engineered an automated labeling pipeline to replace the manual process. I fine-tuned a BERT model on internal review datasets, training it to classify both general sentiment (Positive/Neutral/Negative) and domain-specific attributes (e.g., "True to size").\n\n' +
-      'Deployment & Tooling\n\n' +
-      'To make this accessible, I wrapped the model in a web interface using Streamlit. This allowed stakeholders to simply upload a raw CSV and receive a fully labeled dataset. The tool transformed the workflow from manual tagging to rapid verification.',
+      'The bottleneck\n\n' +
+      'KakaoStyle, a leading South Korean e-commerce platform, launched a feature that lets users filter reviews by clothing attributes such as "Fit" and "Length." Training the model behind it required thousands of labeled reviews, and the Data Science team was labeling them by hand, which slowed down product development.\n\n' +
+      'The pipeline\n\n' +
+      'I noticed this gap and built an automated labeling pipeline to replace the manual process. I fine-tuned a BERT model on internal review datasets to classify both general sentiment (Positive/Neutral/Negative) and domain-specific attributes (e.g., "True to size").\n\n' +
+      'The tool\n\n' +
+      'I wrapped the model in a Streamlit web interface. Stakeholders upload a raw CSV and get back a fully labeled dataset, so their job changed from tagging reviews to checking the labels.',
     image: "/images/projects/labeling.webp",
     thumb: "/images/projects/thumbs/labeling.webp",
     technologies: ["Python", "Streamlit"],
@@ -397,16 +393,16 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     areas: ["society", "decisions"],
     summary:
-      "Scraping and mapping alternative datasets exposed a capital-centric bias in South Korea's healthcare capacity, and traced infection clusters to their media coverage.",
+      "We scraped and mapped alternative datasets, which showed that South Korea's healthcare capacity is concentrated around the capital, and traced infection clusters to their media coverage.",
     fullDescription:
-      'The "Data Gap" in Public Health\n\n' +
-      'During the height of the pandemic, public attention was focused on infection rates, but the underlying infrastructure remained opaque. My team discovered that limited public APIs prevented critical analysis of healthcare capacity. We initiated a project to scrape and analyze alternative datasets to audit the government\'s response.\n\n' +
-      'Revealing Regional Inequality\n\n' +
-      'Our analysis exposed a severe capital-centric bias in South Korea\'s healthcare system. By mapping the ratio of screening facilities and hospital beds to local populations, we demonstrated that resources were disproportionately concentrated in Seoul. We visualized these findings using interactive maps, proving that the lack of distribution guidelines was reinforcing existing inequalities.\n\n' +
-      'Combatting Misinformation\n\n' +
-      'Beyond infrastructure, we addressed the "infodemic." I developed a visualization of policy changes and an interactive map tracing mass infection clusters to their media coverage. These tools provided the public with a clear, fact-based timeline of the crisis.\n\n' +
-      'Policy Impact\n\n' +
-      'This work went beyond academic analysis. I presented our policy recommendations at International Open Data Day 2021, supported by the Open Knowledge Foundation and the Ministry of the Interior and Safety. Recognizing its value as a digital record of the crisis, the project was officially donated to the National Public Library of Korea, becoming its first non-governmental digital archive entry.',
+      'The data gap\n\n' +
+      'At the height of the pandemic, public attention was on infection rates, and little was known about the healthcare infrastructure behind them. My team found that the limited public APIs made it impossible to analyze healthcare capacity in depth, so we scraped alternative datasets to audit the government\'s response.\n\n' +
+      'Regional inequality\n\n' +
+      'We mapped the ratio of screening facilities and hospital beds to local populations and found that resources were disproportionately concentrated in Seoul. Our interactive maps show this gap, which we attributed to the lack of distribution guidelines.\n\n' +
+      'Misinformation\n\n' +
+      'I also built a visualization of policy changes and an interactive map that links mass infection clusters to their media coverage. Together they gave the public a fact-based timeline of the crisis.\n\n' +
+      'What happened next\n\n' +
+      'I presented our policy recommendations at International Open Data Day 2021, supported by the Open Knowledge Foundation and the Ministry of the Interior and Safety. The project was donated to the National Public Library of Korea as a digital record of the crisis, the library\'s first non-governmental digital archive entry.',
     image: "/images/projects/covid_screening.webp",
     thumb: "/images/projects/thumbs/covid_screening.webp",
     images: [
@@ -440,14 +436,14 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     areas: ["society"],
     summary:
-      "Text mining, correlation analysis and news archiving on early-pandemic public discourse, to find which demographics expressed distress and how.",
+      "Text mining, correlation analysis, and news archiving of public discourse early in the pandemic, to find which demographics expressed distress and how.",
     fullDescription:
-      'The Sociology of Disaster\n\n' +
-      'Disasters are not great levelers; they often exacerbate existing divides. Motivated by the sociological concept of "disaster inequality," my team sought to capture the real-time mobilizing needs of the South Korean public during the early onset of COVID-19.\n\n' +
-      'Methodology: Statistical correlation analysis, Text mining (Image 1), and News media archiving\n\n' +
-      'We participated in a national hackathon, building a pipeline to analyze public discourse. By collecting petition data, using text mining analysis (e.g., word cloud - Image 1), conducting statistical correlation analysis, and archiving news media, we identified which demographics expressed their distress and how.\n\n' +
+      'Disaster inequality\n\n' +
+      'Disasters often deepen existing divides. Starting from the sociological concept of "disaster inequality," my team set out to capture what the South Korean public was mobilizing for, in real time, during the early onset of COVID-19.\n\n' +
+      'Method\n\n' +
+      'We built the project at a national hackathon. We collected petition data, analyzed it with text mining (see the word cloud below) and statistical correlation analysis, and archived news coverage. This let us identify which demographics expressed distress and how.\n\n' +
       'Outcome\n\n' +
-      'The analysis provided quantitative evidence of the "poverty trap" John C. Mutter describes, showing how certain demographics expressed distinct, urgent survival needs. Our data collection methodology was recognized with an award for its ability to capture the dynamic.',
+      'The analysis gave quantitative evidence of the "poverty trap" John C. Mutter describes: certain demographics expressed distinct, urgent survival needs. Our data collection method won an award.',
     image: "/images/projects/covid19.webp",
     thumb: "/images/projects/thumbs/covid19.webp",
     images: ["/images/projects/covid_all_online_petitions.gif"],
@@ -468,17 +464,25 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     areas: ["society"],
     summary:
-      "Three years of national petitions read through Giddens' structuration theory, using NLP to map where social reality moves faster than institutional law.",
+      "Three years of national petitions read through Giddens' structuration theory, using NLP to find where social reality moves faster than the law.",
     fullDescription:
-      'Research Question\n\n' +
-      'Do online petitions merely serve as a vent for temporary frustration, or do they reflect deep-seated structural societal fractures? This project initiated my transition from sociology to computational social science, driven by the desire to quantify public grievance.\n\n' +
-      'Theoretical Framework & Methodology\n\n' +
-      'I curated a dataset of online petitions from the South Korean presidential website spanning three years (2017–2020). Grounded in Anthony Giddens\' Structuration Theory, I hypothesized that the semantic content of these petitions would mirror social structures and issues such as cultural lags: areas where social reality moves faster than institutional law.\n\n' +
-      'Key Insights\n\n' +
-      'Using Natural Language Processing (NLP), I mapped the landscape of Korean social conflict. The results revealed that digital petitions were not random noise but structured responses to specific systemic failures: predominantly digital sex crimes, patriarchy, and political polarization. Comparing the petition contents with those of the White House E-petition, We the People, revealed cultural differences.\n\n' +
-      'Academic Evolution\n\n' +
-      'What began as a student research project involving messy, unstructured data scraping evolved into an academic contribution. I refined the methodology over several years, leading to a poster at the 2021 International Postgraduate and Academic Conference — a joint postgraduate meeting of Chung-Ang University, Ritsumeikan University and National Taipei University — hosted by Chung-Ang University on 19 February 2021, and eventual publication in the journal PLOS ONE in 2024.',
+      'Research question\n\n' +
+      'Do online petitions only vent temporary frustration, or do they reflect deep structural divides in society? I wanted to quantify public grievance, and this project started my move from sociology to computational social science.\n\n' +
+      'Theory and data\n\n' +
+      'I built a dataset of three years of online petitions (2017–2020) from the South Korean presidential website. Drawing on Anthony Giddens\' structuration theory, I hypothesized that the content of these petitions would mirror social structures and issues such as cultural lag, where social reality moves faster than institutional law.\n\n' +
+      'Findings\n\n' +
+      'I used natural language processing (NLP) to map the conflicts the petitions raised. They responded to specific systemic failures, predominantly digital sex crimes, patriarchy, and political polarization. Comparing them with petitions on the White House platform, We the People, revealed cultural differences.\n\n' +
+      'From student project to publication\n\n' +
+      'This began as a student project with messy, unstructured scraped data, and I refined the method over several years. I presented a poster at the 2021 International Postgraduate and Academic Conference on 19 February 2021, a joint postgraduate meeting of Chung-Ang University, Ritsumeikan University, and National Taipei University, hosted by Chung-Ang University. The work was published in PLOS ONE in 2024.',
     image: "/images/projects/petitions.webp",
+    figure: {
+      width: 1600,
+      height: 900,
+      label: "Figure 1.",
+      caption:
+        "Most frequent words in petitions filed under Human Rights/Gender Equality. The largest are 피해자 (victim), 여성 (women), 사건 (incident), 처벌 (punishment), and 성 (sex, gender).",
+      alt: "Korean word cloud of petitions in the Human Rights/Gender Equality category.",
+    },
     thumb: "/images/projects/thumbs/petitions.webp",
     links: [
       {
@@ -492,7 +496,7 @@ export const PROJECTS: Project[] = [
     title: "Recommender Systems for Human Decision-Making",
     year: 2021,
     question:
-      "What does a recommender actually gain at each step from popularity ranking to a latent-variable model?",
+      "What does a recommender gain at each step from popularity ranking to a latent-variable model?",
     context: "CAU Data Science Lab",
     status: "Completed",
     areas: ["decisions"],
@@ -501,19 +505,19 @@ export const PROJECTS: Project[] = [
        a research finding this work does not have. The notebooks are the
        artefact. */
     summary:
-      "Eleven topics in recommender systems, worked in order: non-personalised ranking, genre and group baselines, matrix factorisation, then autoencoders. Each step paired with a review of the paper it comes from.",
+      "Eleven topics in recommender systems, worked in order: non-personalised ranking, genre and group baselines, matrix factorisation, then autoencoders. Each step is paired with a review of the paper it comes from.",
     fullDescription:
-      'The shape of it\n\n' +
-      'An internship at the CAU Data Science Lab, run as a study sequence alongside a reading group following CSCI 5123. The point was to build each family of recommender in order rather than jump to the strongest one, so that every step had to justify what it added over the step before. Implementations are Jupyter notebooks on the MovieLens 1M dataset; the reviews are written up with figures.\n\n' +
+      'How it was set up\n\n' +
+      'This was an internship at the CAU Data Science Lab, run as a study sequence alongside a reading group following CSCI 5123. I built each family of recommender in order, so that every step had to show what it added over the one before. The implementations are Jupyter notebooks on the MovieLens 1M dataset, and the reviews are written up with figures.\n\n' +
       'Built, in order\n\n' +
-      '• Non-personalised recommendation — the popularity baseline everything else has to beat.\n' +
-      '• Genre-based recommendation, then popular/genre/group variants, which is where personalisation first appears without any latent structure.\n' +
-      '• Matrix factorisation — latent factors learned from the interaction matrix.\n' +
+      '• Non-personalised recommendation, the popularity baseline everything else has to beat.\n' +
+      '• Genre-based recommendation, then popular/genre/group variants. This is where personalisation first appears, without any latent structure.\n' +
+      '• Matrix factorisation, with latent factors learned from the interaction matrix.\n' +
       '• Autoencoders, then variational autoencoders for collaborative filtering.\n' +
       '• Mixture of experts, and Gumbel-Softmax for sampling a discrete choice while keeping gradients.\n\n' +
       'Papers reviewed\n\n' +
-      'Categorical Reparameterization with Gumbel-Softmax; Variational Autoencoders for Collaborative Filtering; Embarrassingly Shallow Autoencoders for Sparse Data; Learning an Adaptive Meta-Model Generator for Incrementally Updating Recommender Systems; Transformers4Rec; and Time to CARE, a collaborative engine for practical disease prediction — the one that carries the thread into a decision that matters.\n\n' +
-      'This is coursework-scale work and it is listed as such. It is the point where the interest in how systems shape a person\'s choice stopped being sociological and started being something I could implement.',
+      'Categorical Reparameterization with Gumbel-Softmax; Variational Autoencoders for Collaborative Filtering; Embarrassingly Shallow Autoencoders for Sparse Data; Learning an Adaptive Meta-Model Generator for Incrementally Updating Recommender Systems; Transformers4Rec; and Time to CARE, a collaborative engine for practical disease prediction, the one closest to a high-stakes decision.\n\n' +
+      'This is coursework-scale work. It is also where my sociological interest in how systems shape a person\'s choice became something I could implement.',
     technologies: ["Python", "PyTorch", "Jupyter"],
     links: [
       { label: "GitHub", url: "https://github.com/kyoonkm/2021-RecSys" },
