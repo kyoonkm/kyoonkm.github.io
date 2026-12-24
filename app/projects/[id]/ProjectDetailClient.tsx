@@ -73,7 +73,7 @@ function Section({ section }: { section: ProjectSection }) {
   return (
     <section>
       <h2>{section.heading}</h2>
-      {section.paragraphs.map((p) => (
+      {section.paragraphs?.map((p) => (
         <p key={p} className="rn-prose">
           {p}
         </p>
@@ -81,12 +81,18 @@ function Section({ section }: { section: ProjectSection }) {
       {section.points && (
         <ul className="rn-points">
           {section.points.map((pt) => (
-            <li key={pt.lead}>
-              <b>{pt.lead}</b> {pt.text}
+            <li key={pt.text}>
+              {pt.lead && <b>{pt.lead} </b>}
+              {pt.text}
             </li>
           ))}
         </ul>
       )}
+      {section.closing?.map((p) => (
+        <p key={p} className="rn-prose">
+          {p}
+        </p>
+      ))}
       {section.table && <VenueTable table={section.table} />}
       {figure && (
         <figure className="rn-hero-fig is-figure">
@@ -155,18 +161,13 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
           </div>
         )}
 
-        {project.sections?.map((s) => <Section key={s.heading} section={s} />)}
-
-        {!project.sections && project.fullDescription && (
-          <>
-            <h2>Overview</h2>
-            <p className="rn-prose">{project.fullDescription}</p>
-          </>
-        )}
+        {project.sections.map((s) => (
+          <Section key={s.heading} section={s} />
+        ))}
 
         {project.images && project.images.length > 0 && (
           <>
-            <h3>Figures</h3>
+            <h2>More figures</h2>
             <div className="rn-gal">
               {project.images
                 .filter((img) => img !== project.image)

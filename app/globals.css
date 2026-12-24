@@ -1102,7 +1102,8 @@ a.rn-ti:hover {
   font-weight: 600;
   color: var(--ink);
 }
-.rn-prose + .rn-prose {
+.rn-prose + .rn-prose,
+.rn-points + .rn-prose {
   margin-top: 14px;
 }
 .rn-points {
@@ -1168,13 +1169,13 @@ a.rn-ti:hover {
 .rn-gal {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 14px;
   margin: 0;
 }
+/* Slides and charts: cropping to a shared ratio cut off titles and axes. */
 .rn-gal img {
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
 }
 
 .rn-facts {

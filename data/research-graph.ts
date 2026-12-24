@@ -108,7 +108,7 @@ export const AREAS: Area[] = [
     y: 130,
     labelSide: "above",
     blurb:
-      "Sociology and computational social science: how people voice grievances, mobilise, and settle on shared norms.",
+      "Sociology and computational social science: how people voice grievances, mobilize, and settle on shared norms.",
   },
   {
     id: "ai",
@@ -137,7 +137,7 @@ export const METHODS: Method[] = [
   { id: "text", label: "text mining" },
   { id: "survey", label: "surveys" },
   { id: "bo", label: "Bayesian opt." },
-  { id: "stats", label: "statistical modelling" },
+  { id: "stats", label: "statistical modeling" },
   { id: "eval", label: "benchmarking" },
 ];
 
@@ -248,7 +248,7 @@ export const WORKS: Work[] = [
     published: "2024-05-16",
     featured: true,
     summary:
-      "Six years of national online petitions, traced for which grievances mobilise and which stay unheard.",
+      "Six years of national online petitions, traced for which grievances mobilize and which stay unheard.",
     href: "/publications#petitions",
   },
   {
