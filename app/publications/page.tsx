@@ -118,7 +118,7 @@ function PublicationRow({ w }: { w: Work }) {
     : w.arxiv
       ? { url: `https://arxiv.org/abs/${w.arxiv}`, text: `arxiv.org/abs/${w.arxiv}` }
       : w.href?.startsWith('http')
-        ? { url: w.href, text: 'Proceedings (PDF)' }
+        ? { url: w.href, text: w.hrefLabel ?? 'Proceedings (PDF)' }
         : null;
 
   return (

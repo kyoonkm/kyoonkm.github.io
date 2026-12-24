@@ -95,6 +95,8 @@ export interface Work {
    * there is nothing to open and the row renders as plain text.
    */
   href?: string;
+  /** Link text for an external `href` on /publications. Defaults to "Proceedings (PDF)". */
+  hrefLabel?: string;
   sample?: boolean;
 }
 
@@ -155,6 +157,37 @@ export const WORKS: Work[] = [
     summary:
       "LLM agents, one per passenger, negotiate a shared cabin, testing whose preferences survive the negotiation.",
     href: "/publications#agent-norms",
+  },
+  {
+    id: "opencite",
+    title: "OpenCite",
+    short: "OpenCite",
+    year: 2027,
+    type: "Manuscript",
+    areas: ["ai"],
+    methods: ["llm", "eval"],
+    status: "Manuscript in preparation",
+    authors: [
+      { name: "Alex Wilf" },
+      { name: "Jacqueline He" },
+      { name: "Bashar Kabbarah" },
+      { name: "Rongjie Huang" },
+      { name: "Zhenyue Zhao" },
+      { name: "Andrey Korin" },
+      { name: "Stefan Dediu" },
+      { name: "Jiaying Wu" },
+      { name: "Kayoon Kim", self: true },
+      { name: "Mingzhe Li" },
+      { name: "Eunsu Kim" },
+      { name: "Shiqing Ma" },
+      { name: "Sherry Wu" },
+      { name: "Louis-Philippe Morency" },
+      { name: "Paul Pu Liang" },
+    ],
+    summary:
+      "Finds a trusted citation for any paper, or checks a whole bibliography against hundreds of millions of real papers.",
+    href: "https://opencite.io",
+    hrefLabel: "opencite.io",
   },
   {
     id: "hallmark",
