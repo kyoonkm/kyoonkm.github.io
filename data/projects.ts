@@ -92,7 +92,7 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     id: 9,
-    title: "HALLMARK: How to Diagnose LLM Citation Verifiers and When to Deploy Them",
+    title: "HALLMARK",
     year: 2026,
     question:
       "Which citation verifier should a venue trust, and under whose definition of a hallucination?",
