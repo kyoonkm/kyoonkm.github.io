@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
     question:
       "When a verifier misses a fabricated citation, which kind of fabrication does it miss?",
     context: "ELLIS Institute Tübingen & Max Planck Institute",
-    outcomes: ["ICLR 2027, under review"],
+    outcomes: ["To be submitted to TMLR"],
     status: "In progress",
     areas: ["ai"],
     summary:

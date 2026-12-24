@@ -198,8 +198,7 @@ export const WORKS: Work[] = [
     type: "Manuscript",
     areas: ["ai"],
     methods: ["llm", "eval"],
-    venue: "ICLR 2027",
-    status: "Under review",
+    status: "To be submitted to TMLR",
     arxiv: "2607.18360",
     authors: [
       { name: "Kayoon Kim", self: true },
