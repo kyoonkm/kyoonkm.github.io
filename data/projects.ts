@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     context: "ELLIS Institute Tübingen & Max Planck Institute",
     outcomes: ["To be submitted to TMLR"],
     status: "In progress",
-    areas: ["ai"],
+    areas: ["ai", "decisions"],
     summary:
       "Venues now screen submissions for hallucinated citations, but many of the available checkers were released without a shared evaluation. HALLMARK tests them on 2,520 labeled references and shows that the ranking depends on which venue's definition you apply.",
     sections: [

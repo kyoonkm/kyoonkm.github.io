@@ -164,7 +164,7 @@ export const WORKS: Work[] = [
     short: "OpenCite",
     year: 2027,
     type: "Manuscript",
-    areas: ["ai"],
+    areas: ["ai", "decisions"],
     methods: ["llm", "eval"],
     status: "Manuscript in preparation",
     authors: [
@@ -196,7 +196,7 @@ export const WORKS: Work[] = [
     short: "HALLMARK",
     year: 2026,
     type: "Manuscript",
-    areas: ["ai"],
+    areas: ["ai", "decisions"],
     methods: ["llm", "eval"],
     status: "To be submitted to TMLR",
     arxiv: "2607.18360",
