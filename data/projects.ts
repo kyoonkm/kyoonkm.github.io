@@ -83,7 +83,8 @@ export interface Project {
   };
   /** 480px-wide index thumbnail. Omit when no honest figure exists. */
   thumb?: string;
-  images?: string[];
+  /** Shown under "More figures", in order. */
+  images?: ProjectFigure[];
   technologies?: string[];
   links?: ProjectLink[];
 }
@@ -325,8 +326,24 @@ export const PROJECTS: Project[] = [
     },
     thumb: "/images/projects/thumbs/reasoning_cluster.webp",
     images: [
-      "/images/projects/porsche_question.webp",
-      "/images/projects/porsche_consensus.webp",
+      {
+        src: "/images/projects/porsche_question.webp",
+        width: 1800,
+        height: 1013,
+        label: "Figure 2.",
+        caption:
+          "The four research questions and how the parts of the study connect: decision space, agent simulation, human evaluators, and field study.",
+        alt: "Diagram linking the decision space, agent simulation, human evaluators, and field study.",
+      },
+      {
+        src: "/images/projects/porsche_consensus.webp",
+        width: 1800,
+        height: 1010,
+        label: "Figure 3.",
+        caption:
+          "How the agents reach consensus: they take turns in a round-robin group chat, and an aggregator turns the discussion into one cabin setting.",
+        alt: "Diagram of agents taking turns and passing the result to an aggregator.",
+      },
     ],
     technologies: ["Python", "Autogen", "Model Context Protocol"],
     links: [
@@ -375,14 +392,38 @@ export const PROJECTS: Project[] = [
       height: 644,
       label: "Figure 1.",
       caption:
-        "The optimization loop on a one-dimensional test function at n = 100. The red marker is the point the algorithm would try next.",
+        "The optimization loop on a one-dimensional test function after 100 observations. The red marker is the point the algorithm would try next.",
       alt: "Line chart of a posterior mean with its uncertainty band, the true objective, the observations, and the acquisition function.",
     },
     thumb: "/images/projects/thumbs/forrester_loop.webp",
     images: [
-      "/images/projects/3_2_bosch_use_case_best.webp",
-      "/images/projects/3_6d_ackley_regret_bias.webp",
-      "/images/projects/3_ackley_bias.webp",
+      {
+        src: "/images/projects/3_2_bosch_use_case_best.webp",
+        width: 1200,
+        height: 800,
+        label: "Figure 2.",
+        caption:
+          "Best value found on Bosch's industrial benchmark (20 trials). EUBO and qEUBO learn from pairwise preferences only and beat random search. Standard BO, which sees the objective directly, is shown for comparison.",
+        alt: "Line chart of best observed value against number of queries for four methods.",
+      },
+      {
+        src: "/images/projects/3_6d_ackley_regret_bias.webp",
+        width: 1200,
+        height: 800,
+        label: "Figure 3.",
+        caption:
+          "Regret of qEUBO on the 6-dimensional Ackley function at three bias levels, using the logistic error model from earlier work (50 trials). Lower is better, and the three levels overlap here.",
+        alt: "Line chart of log regret against number of queries at three bias levels.",
+      },
+      {
+        src: "/images/projects/3_ackley_bias.webp",
+        width: 1200,
+        height: 800,
+        label: "Figure 4.",
+        caption:
+          "The same benchmark at the highest bias level only.",
+        alt: "Line chart of log regret against number of queries at the highest bias level.",
+      },
     ],
     technologies: ["Python", "BoTorch"],
     links: [
@@ -495,7 +536,7 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     areas: ["society", "decisions"],
     summary:
-      "We scraped and mapped alternative datasets, which showed that South Korea's healthcare capacity is concentrated around the capital, and traced infection clusters to their media coverage.",
+      "We scraped and mapped alternative datasets to see how South Korea's screening clinics and critical-care beds were distributed, and traced infection clusters to their media coverage.",
     sections: [
       {
         heading: "The data gap",
@@ -504,15 +545,16 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
-        heading: "Regional inequality",
+        heading: "Where the clinics and beds were",
         paragraphs: [
-          "We mapped the ratio of screening facilities and hospital beds to local populations and found that resources were disproportionately concentrated in Seoul. Our interactive maps show this gap, which we attributed to the lack of distribution guidelines.",
+          "Screening clinics look clustered around Seoul when you count them, but the picture reverses once you adjust for population. The capital area had about 0.8 clinics per 100,000 residents, against 1.5 in the rest of the country, and small rural counties had the most (Figure 1). National guidelines did not say how clinics should be staffed or equipped.",
+          "We also compared the critical-care beds each region had with the number it was likely to need. In the capital area, beds fell short from 12 to 22 December 2020, as cases surged (Figure 2).",
         ],
       },
       {
         heading: "Tracing clusters to the news",
         paragraphs: [
-          "To counter misinformation, I built a visualization of policy changes and an interactive map that links mass infection clusters to their media coverage. Together they gave the public a fact-based timeline of the crisis.",
+          "To counter misinformation, I built a timeline of policy changes (Figure 3) and an interactive chart that links mass infection clusters to their media coverage (Figure 4). Together they gave the public a fact-based timeline of the crisis.",
         ],
       },
       {
@@ -522,20 +564,44 @@ export const PROJECTS: Project[] = [
         ],
       },
     ],
-    image: "/images/projects/covid_screening.webp",
+    image: "/images/projects/covid_clinics.svg",
     figure: {
-      width: 1800,
-      height: 1141,
+      width: 2477,
+      height: 1584,
       label: "Figure 1.",
       caption:
-        "COVID-19 screening clinics by municipality: the number of clinics (left) and the number relative to population (right), with Jongno-gu and Jinju enlarged.",
-      alt: "Two maps of South Korea shaded by municipality.",
+        "COVID-19 screening clinics by municipality: the number of clinics (left) and clinics per 100,000 residents (right). The capital area is Seoul, Incheon, and Gyeonggi.",
+      alt: "Two maps of South Korea shaded by municipality. Per resident, the capital area is among the lightest regions.",
     },
     thumb: "/images/projects/thumbs/covid_screening.webp",
     images: [
-      "/images/projects/covid_hospital.webp",
-      "/images/projects/covid_regulation.webp",
-      "/images/projects/covid_newslink.webp",
+      {
+        src: "/images/projects/covid_beds.svg",
+        width: 2477,
+        height: 1123,
+        label: "Figure 2.",
+        caption:
+          "Available critical-care beds in the capital area minus the estimated need, November 2020 to February 2021. Need is set at 2.5% of daily new cases, slightly above the 2.2% severe-case rate in government briefings. Days without published bed counts are blank.",
+        alt: "Bar chart that dips below zero between 12 and 22 December 2020.",
+      },
+      {
+        src: "/images/projects/covid_policy.svg",
+        width: 2477,
+        height: 1555,
+        label: "Figure 3.",
+        caption:
+          "Daily new cases in South Korea with the government's distancing levels (top) and main testing and mask policies.",
+        alt: "Line chart of daily cases from March 2020 to February 2021 under two bands of distancing levels.",
+      },
+      {
+        src: "/images/projects/covid_seoul.svg",
+        width: 2477,
+        height: 1152,
+        label: "Figure 4.",
+        caption:
+          "Daily new cases in Seoul. Each red dot is an event we linked to its news coverage; six are labeled.",
+        alt: "Line chart of daily cases in Seoul with 18 marked events.",
+      },
     ],
     links: [
       {
@@ -574,7 +640,7 @@ export const PROJECTS: Project[] = [
       {
         heading: "Reading the petitions",
         paragraphs: [
-          "We built the project at a national hackathon. We collected petition data, analyzed it with text mining (see the word cloud below) and statistical correlation analysis, and archived news coverage. This let us identify which demographics expressed distress and how.",
+          "We built the project at a national hackathon. We collected petition data, analyzed it with text mining (Figure 2) and statistical correlation analysis, and archived news coverage. This let us identify which demographics expressed distress and how.",
         ],
       },
       {
@@ -586,15 +652,25 @@ export const PROJECTS: Project[] = [
     ],
     image: "/images/projects/covid19.webp",
     figure: {
-      width: 1800,
-      height: 877,
+      width: 2600,
+      height: 1267,
       label: "Figure 1.",
       caption:
         "The project website.",
       alt: "Homepage of COVID-19: Our Memory, with links to a news timeline and the project GitHub.",
     },
     thumb: "/images/projects/thumbs/covid19.webp",
-    images: ["/images/projects/covid_all_online_petitions.gif"],
+    images: [
+      {
+        src: "/images/projects/covid_all_online_petitions.gif",
+        width: 800,
+        height: 600,
+        label: "Figure 2.",
+        caption:
+          "Most frequent words in online petitions during the early months of the outbreak, by period (animated). Recurring words include 국민 (the public), 중국 (China), 마스크 (mask), and 정부 (government).",
+        alt: "Animated Korean word cloud that changes by date range.",
+      },
+    ],
     links: [
       {
         label: "Website",

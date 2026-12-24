@@ -4,7 +4,12 @@ import Link from 'next/link';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import { AREAS, type AreaId } from '@/data/research-graph';
-import type { Project, ProjectSection, ProjectTable } from '@/data/projects';
+import type {
+  Project,
+  ProjectFigure,
+  ProjectSection,
+  ProjectTable,
+} from '@/data/projects';
 
 const AREA_BY_ID = Object.fromEntries(AREAS.map((a) => [a.id, a])) as Record<
   AreaId,
@@ -68,6 +73,26 @@ function VenueTable({ table }: { table: ProjectTable }) {
   );
 }
 
+function Figure({ figure }: { figure: ProjectFigure }) {
+  return (
+    <figure className="rn-hero-fig is-figure">
+      <Zoom>
+        <img
+          src={figure.src}
+          alt={figure.alt}
+          width={figure.width}
+          height={figure.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </Zoom>
+      <figcaption>
+        <b>{figure.label}</b> {figure.caption}
+      </figcaption>
+    </figure>
+  );
+}
+
 function Section({ section }: { section: ProjectSection }) {
   const { figure } = section;
   return (
@@ -94,23 +119,7 @@ function Section({ section }: { section: ProjectSection }) {
         </p>
       ))}
       {section.table && <VenueTable table={section.table} />}
-      {figure && (
-        <figure className="rn-hero-fig is-figure">
-          <Zoom>
-            <img
-              src={figure.src}
-              alt={figure.alt}
-              width={figure.width}
-              height={figure.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </Zoom>
-          <figcaption>
-            <b>{figure.label}</b> {figure.caption}
-          </figcaption>
-        </figure>
-      )}
+      {figure && <Figure figure={figure} />}
     </section>
   );
 }
@@ -168,20 +177,9 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         {project.images && project.images.length > 0 && (
           <>
             <h2>More figures</h2>
-            <div className="rn-gal">
-              {project.images
-                .filter((img) => img !== project.image)
-                .map((img, i) => (
-                  <Zoom key={img}>
-                    <img
-                      src={img}
-                      alt={`${project.title}, figure ${i + 1}`}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </Zoom>
-                ))}
-            </div>
+            {project.images.map((f) => (
+              <Figure key={f.src} figure={f} />
+            ))}
           </>
         )}
 
