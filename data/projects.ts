@@ -18,6 +18,36 @@ export interface ProjectLink {
   url: string;
 }
 
+export interface ProjectFigure {
+  src: string;
+  width: number;
+  height: number;
+  /** Printed under the figure, after its bold label ("Figure 2."). */
+  label: string;
+  caption: string;
+  alt: string;
+}
+
+export interface ProjectTable {
+  label: string;
+  caption: string;
+  /** Column headings. The first column is the row group. */
+  columns: string[];
+  groups: {
+    name: string;
+    rows: { name: string; url?: string; cells: string[] }[];
+  }[];
+}
+
+/** One headed block of the detail page: text, then table, then figure. */
+export interface ProjectSection {
+  heading: string;
+  paragraphs: string[];
+  points?: { lead: string; text: string }[];
+  table?: ProjectTable;
+  figure?: ProjectFigure;
+}
+
 export interface Project {
   id: number;
   /** Full title. Must match the graph node and the detail page heading. */
@@ -34,6 +64,8 @@ export interface Project {
   /** Longer lede, used at the top of the detail page. */
   summary: string;
   fullDescription?: string;
+  /** Structured body. Replaces `fullDescription` when set. */
+  sections?: ProjectSection[];
   /** Detail-page hero. */
   image?: string;
   /**
@@ -42,7 +74,13 @@ export interface Project {
    * hero frame, which cut the axis labels off a data figure. Pixel size of
    * `image`, so the frame reserves the right height before it loads.
    */
-  figure?: { width: number; height: number };
+  figure?: {
+    width: number;
+    height: number;
+    label?: string;
+    caption?: string;
+    alt?: string;
+  };
   /** 480px-wide index thumbnail. Omit when no honest figure exists. */
   thumb?: string;
   images?: string[];
@@ -56,27 +94,147 @@ export const PROJECTS: Project[] = [
     title: "HALLMARK: How to Diagnose LLM Citation Verifiers and When to Deploy Them",
     year: 2026,
     question:
-      "When a verifier misses a fabricated citation, which kind of fabrication does it miss?",
+      "Which citation verifier should a venue trust, and under whose definition of a hallucination?",
     context: "ELLIS Institute Tübingen & Max Planck Institute",
     outcomes: ["To be submitted to TMLR"],
     status: "In progress",
     areas: ["ai"],
     summary:
-      "A benchmark for citation-hallucination detection: 2,520 annotated references across 14 hallucination types and three difficulty tiers, scored against 19 baseline variants. My part was the model sweep and the diagnosis of where it breaks.",
-    fullDescription:
-      'Why a benchmark\n\n' +
-      'The NeurIPS 2025 incident — 53 papers found to contain fabricated citations that had passed peer review — exposed a gap: there was no standard way to measure how well a tool detects a hallucinated reference. HALLMARK is that measurement. 2,520 annotated entries, 14 hallucination types across three difficulty tiers, six sub-tests per entry (DOI resolution, title matching, author consistency, venue verification, field completeness, cross-database agreement), and 19 baseline variants from a DOI-only check to agentic LLMs with tool use.\n\n' +
-      'Cascade runs beyond the default model\n\n' +
-      'The headline result is a two-stage cascade: a database lookup first, then an LLM that diagnoses whatever the database could not resolve. Run on one model family that result is an anecdote, so I ran the cascade on GPT-5.1 and GPT-5.4 alongside the Claude Sonnet configuration, across the dev, test and stress splits. Per-type detection rates (Figure 1) are what the comparison is for: the aggregate numbers sit close together while the failures do not, and the types where a model collapses differ by model.\n\n' +
-      'Where the task stops working\n\n' +
-      'I ran the verification task down the Qwen3 parameter range — 4B, 8B, 14B, 32B — to find where citation verification stops being viable rather than assuming a frontier model is required. The question is a deployment one: a screening tool that has to run over every reference in every submission cannot afford the top of the cost curve.\n\n' +
-      'GEPA prompt optimization\n\n' +
-      'Rather than hand-tuning the zero-shot verification prompt, I optimised it with GEPA, using a small model as the task LM and a larger one for reflection, scored on a stratified 50-entry training sample with a disjoint 200-entry validation set. The metric is deliberately blunt — the label is right or it is not, and an UNCERTAIN verdict scores zero — because a verifier that hedges is a verifier a human still has to check.\n\n' +
-      'Multi-defect analysis\n\n' +
-      'Real fabricated references usually have several things wrong at once: a real DOI, a wrong title, invented authors. The scorer only compares labels, so a tool gets full credit for catching any one defect. I measured how much of the benchmark is multi-defect and what the metrics actually reward there, because that gap between "flagged it" and "understood it" is the difference between a screening tool and a diagnosis.',
+      "Venues now screen submissions for hallucinated citations, but many of the available checkers were released without a shared evaluation. HALLMARK tests them on 2,520 labeled references and shows that the ranking depends on which venue's definition you apply.",
+    sections: [
+      {
+        heading: "A benchmark and taxonomy",
+        paragraphs: [
+          "HALLMARK has 2,520 BibTeX entries, 1,010 valid and 1,510 hallucinated. The hallucinated ones cover 14 types, from a DOI that does not resolve to a real title with one word changed. Each entry also carries six sub-test labels (DOI, title, authors, venue, fields, cross-database agreement), so a result shows which kind of error a verifier misses (Figure 1). Separate splits cover recent papers, a second domain, and hallucinated citations found in published papers.",
+        ],
+      },
+      {
+        heading: "Three ways verifiers fail",
+        paragraphs: [
+          "A person has to check every flag, so the false-positive rate decides whether a verifier is usable.",
+        ],
+        points: [
+          {
+            lead: "Lookups add false alarms.",
+            text: "Agents with five tool calls catch 96–98% of hallucinations but wrongly flag 43–47% of valid references. Our rule-based verifier, bibtex-updater, which we developed alongside the benchmark, catches 82% and wrongly flags 4%.",
+          },
+          {
+            lead: "Precision drops at realistic rates.",
+            text: "If 2% of references are hallucinated, the best zero-shot LLM is right about one flag in 6, and the worst about one in 40.",
+          },
+          {
+            lead: "Trust expires with the training cutoff.",
+            text: "On papers from 2024–2025, 8 of 12 LLMs flag 59–89% of valid references.",
+          },
+        ],
+      },
+      {
+        heading: "Re-scoring under any definition",
+        paragraphs: [
+          "Most venues punish hallucinated citations without defining them (Table 1). ICML 2026 and EMNLP 2026 do define them, and they disagree: a real paper with swapped authors counts at EMNLP but not at ICML.",
+          "Per-type labels let us re-score every verifier under either rule. The two venues rank 13 of 19 configurations differently (Figure 2). Gemini 2.5 Pro is 2nd under ICML and 9th under EMNLP, while bibtex-updater is 10th and 1st.",
+        ],
+        table: {
+          label: "Table 1.",
+          caption:
+            "Venue policies on hallucinated references, grouped by how precisely they define the term. Checked 14 November 2026.",
+          columns: ["Policy", "Venue", "What counts as hallucinated", "Action"],
+          groups: [
+            {
+              name: "Operational definition",
+              rows: [
+                {
+                  name: "ICML 2026",
+                  url: "https://icml.cc/Conferences/2026/AreaChairInstructions",
+                  cells: [
+                    "No document with a nearby title exists, no evidence the venue exists, or authors added who did not write the work. A real paper with a wrong venue, swapped authors or a few missing authors does not count.",
+                    "Area chairs alert program chairs at two references, or one plus other evidence. Review continues.",
+                  ],
+                },
+                {
+                  name: "EMNLP 2026",
+                  url: "https://2026.emnlp.org/statement-on-the-paper-integrity-policy/",
+                  cells: [
+                    "Title does not exist, or author list at least half wrong.",
+                    "Desk rejection at one non-existent title or three author-mismatched references.",
+                  ],
+                },
+              ],
+            },
+            {
+              name: "Description only",
+              rows: [
+                {
+                  name: "ICLR 2026",
+                  url: "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/",
+                  cells: [
+                    "“Documents that didn't exist and/or contained egregiously incorrect bibliographic information.”",
+                    "Desk rejection of papers with confirmed hallucinations.",
+                  ],
+                },
+              ],
+            },
+            {
+              name: "Sanction, no definition",
+              rows: [
+                {
+                  name: "ACL 2026",
+                  url: "https://2026.aclweb.org/acl_statement/",
+                  cells: ["Not defined.", "Grounds for desk rejection."],
+                },
+                {
+                  name: "NeurIPS 2026",
+                  url: "https://neurips.cc/Conferences/2026/MainTrackHandbook",
+                  cells: ["Not defined.", "Code of Conduct violation."],
+                },
+                {
+                  name: "CVPR 2026",
+                  url: "https://cvpr.thecvf.com/Conferences/2026/AuthorGuidelines",
+                  cells: ["“Non-existent material.”", "Rejection."],
+                },
+                {
+                  name: "AAAI-27",
+                  url: "https://aaai.org/conference/aaai/aaai-27/main-technical-track-call/",
+                  cells: ["“Non-existent references.”", "Sanctions."],
+                },
+              ],
+            },
+            {
+              name: "No reference-specific rule",
+              rows: [
+                {
+                  name: "ICLR 2027",
+                  url: "https://iclr.cc/Conferences/2027/AIPolicyForAuthors",
+                  cells: [
+                    "LLM-produced falsehoods in general.",
+                    "Not stated for references.",
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        figure: {
+          src: "/images/projects/hallmark_venue_slope.svg",
+          width: 1509,
+          height: 701,
+          label: "Figure 2.",
+          caption:
+            "Verifier rank as shipped and under the ICML 2026 and EMNLP 2026 definitions. Bold: the four zero-shot LLMs whose two venue ranks differ most. Dashed: configurations that use bibtex-updater (BTU). Four configurations that rank 16th to 19th in all three columns are left out.",
+          alt: "Slope chart of 15 verifier configurations ranked three ways. Gemini 2.5 Pro goes from 12th as shipped to 2nd under ICML and 9th under EMNLP; bibtex-updater goes from 4th to 10th to 1st.",
+        },
+      },
+    ],
     image: "/images/projects/hallmark_per_type.webp",
-    figure: { width: 2236, height: 1530 },
-    thumb: "/images/projects/thumbs/hallmark_per_type.webp",
+    figure: {
+      width: 2236,
+      height: 1530,
+      label: "Figure 1.",
+      caption:
+        "Detection rate of each verifier on the 14 hallucination types, grouped by difficulty tier.",
+      alt: "Heatmap of detection rates for 14 verifiers across 14 hallucination types in three difficulty tiers.",
+    },
+    thumb: "/images/projects/thumbs/hallmark_venue_slope.webp",
     technologies: ["Python", "GEPA", "OpenRouter"],
     links: [
       { label: "arXiv", url: "https://arxiv.org/abs/2607.18360" },

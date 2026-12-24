@@ -4,12 +4,110 @@ import Link from 'next/link';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
 import { AREAS, type AreaId } from '@/data/research-graph';
-import type { Project } from '@/data/projects';
+import type { Project, ProjectSection, ProjectTable } from '@/data/projects';
 
 const AREA_BY_ID = Object.fromEntries(AREAS.map((a) => [a.id, a])) as Record<
   AreaId,
   (typeof AREAS)[number]
 >;
+
+function VenueTable({ table }: { table: ProjectTable }) {
+  return (
+    <>
+    {/* Outside the scroller, so a narrow screen wraps it instead of cutting
+        it off with the last column. */}
+    <p className="rn-figcap rn-tabcap">
+      <b>{table.label}</b> {table.caption}
+    </p>
+    {/* Focusable so a keyboard can scroll it where the columns do not fit. */}
+    <div
+      className="rn-table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label={table.caption}
+    >
+      <table className="rn-table">
+        <thead>
+          <tr>
+            {table.columns.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {table.groups.map((g) => (
+          <tbody key={g.name}>
+            {g.rows.map((r, i) => (
+              <tr key={r.name}>
+                {i === 0 && (
+                  <th scope="rowgroup" rowSpan={g.rows.length}>
+                    {g.name}
+                  </th>
+                )}
+                <th scope="row">
+                  {r.url ? (
+                    <a href={r.url} target="_blank" rel="noopener noreferrer">
+                      {r.name}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    r.name
+                  )}
+                </th>
+                {r.cells.map((c, j) => (
+                  <td key={j}>{c}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+    </>
+  );
+}
+
+function Section({ section }: { section: ProjectSection }) {
+  const { figure } = section;
+  return (
+    <section>
+      <h2>{section.heading}</h2>
+      {section.paragraphs.map((p) => (
+        <p key={p} className="rn-prose">
+          {p}
+        </p>
+      ))}
+      {section.points && (
+        <ul className="rn-points">
+          {section.points.map((pt) => (
+            <li key={pt.lead}>
+              <b>{pt.lead}</b> {pt.text}
+            </li>
+          ))}
+        </ul>
+      )}
+      {section.table && <VenueTable table={section.table} />}
+      {figure && (
+        <figure className="rn-hero-fig is-figure">
+          <Zoom>
+            <img
+              src={figure.src}
+              alt={figure.alt}
+              width={figure.width}
+              height={figure.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </Zoom>
+          <figcaption>
+            <b>{figure.label}</b> {figure.caption}
+          </figcaption>
+        </figure>
+      )}
+    </section>
+  );
+}
 
 export default function ProjectDetailClient({ project }: { project: Project }) {
   return (
@@ -39,19 +137,27 @@ export default function ProjectDetailClient({ project }: { project: Project }) {
         {project.image && (
           <div className={`rn-hero-fig${project.figure ? ' is-figure' : ''}`}>
             <Zoom>
-              {/* Decorative: the h1 directly above already names the work. */}
+              {/* Decorative unless the figure says otherwise: the h1 directly
+                  above already names the work. */}
               <img
                 src={project.image}
-                alt=""
+                alt={project.figure?.alt ?? ''}
                 width={project.figure?.width ?? 1800}
                 height={project.figure?.height ?? 1013}
                 decoding="async"
               />
             </Zoom>
+            {project.figure?.caption && (
+              <p className="rn-figcap">
+                <b>{project.figure.label}</b> {project.figure.caption}
+              </p>
+            )}
           </div>
         )}
 
-        {project.fullDescription && (
+        {project.sections?.map((s) => <Section key={s.heading} section={s} />)}
+
+        {!project.sections && project.fullDescription && (
           <>
             <h2>Overview</h2>
             <p className="rn-prose">{project.fullDescription}</p>

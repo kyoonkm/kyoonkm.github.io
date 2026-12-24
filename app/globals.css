@@ -1087,6 +1087,84 @@ a.rn-ti:hover {
   background: var(--bg);
 }
 
+.rn-figcap,
+.rn-hero-fig figcaption {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  margin: 10px 0 0;
+}
+.rn-figcap.rn-tabcap {
+  margin-top: 26px;
+}
+.rn-figcap b,
+.rn-hero-fig figcaption b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.rn-prose + .rn-prose {
+  margin-top: 14px;
+}
+.rn-points {
+  margin: 14px 0 0;
+  padding: 0 0 0 18px;
+  list-style: disc;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+.rn-points li + li {
+  margin-top: 8px;
+}
+.rn-points b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rn-table-wrap {
+  margin: 10px 0 0;
+  overflow-x: auto;
+}
+.rn-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.rn-table th,
+.rn-table td {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  vertical-align: top;
+}
+.rn-table th {
+  font-weight: 500;
+  color: var(--ink);
+}
+.rn-table thead th {
+  font-weight: 600;
+  border-bottom: 1px solid var(--edge-hot);
+}
+.rn-table tbody {
+  border-bottom: 1px solid var(--edge);
+}
+.rn-table [scope='row'] {
+  white-space: nowrap;
+}
+.rn-table [scope='rowgroup'] {
+  width: 17%;
+}
+.rn-table a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--edge-hot);
+}
+.rn-table a:hover {
+  border-bottom-color: var(--ink);
+}
+
 .rn-gal {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
