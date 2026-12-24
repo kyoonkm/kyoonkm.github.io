@@ -107,7 +107,7 @@ export const AREAS: Area[] = [
     y: 130,
     labelSide: "above",
     blurb:
-      "Sociology and computational social science: how people voice grievances, mobilize, and settle on shared norms.",
+      "How people voice grievances, mobilize, and form norms, through computational social science.",
   },
   {
     id: "ai",
@@ -116,7 +116,7 @@ export const AREAS: Area[] = [
     y: 245,
     labelSide: "above",
     blurb:
-      "LLM agents, preference learning, and testing whether AI systems can actually be trusted.",
+      "How LLM agents learn what people prefer, and when AI systems can be trusted.",
   },
   {
     id: "decisions",
@@ -125,7 +125,7 @@ export const AREAS: Area[] = [
     y: 540,
     labelSide: "below",
     blurb:
-      "HCI and decision support: tools that help people choose well, alone and together.",
+      "How HCI and decision support can help people choose well, alone and together.",
   },
 ];
 
