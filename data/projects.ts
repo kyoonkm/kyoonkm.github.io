@@ -97,7 +97,7 @@ export const PROJECTS: Project[] = [
     question:
       "Which citation verifier should a venue trust, and under whose definition of a hallucination?",
     context: "ELLIS Institute Tübingen & Max Planck Institute",
-    outcomes: ["To be submitted to TMLR"],
+    outcomes: ["In preparation for TMLR"],
     status: "In progress",
     areas: ["ai", "decisions"],
     summary:

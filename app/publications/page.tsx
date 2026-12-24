@@ -23,8 +23,8 @@ const GROUPS: { id: string; heading: string; types: Work['type'][] }[] = [
   { id: 'venue', heading: 'Conference & workshop', types: ['Adjunct', 'Poster'] },
   {
     id: 'preprint',
-    heading: 'Manuscripts & work in progress',
-    types: ['Manuscript', 'Work in progress'],
+    heading: 'Manuscripts',
+    types: ['Manuscript'],
   },
 ];
 

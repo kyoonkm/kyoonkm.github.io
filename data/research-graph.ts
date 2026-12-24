@@ -16,7 +16,6 @@ export type AreaId = "society" | "ai" | "decisions";
 export type WorkType =
   | "Journal article"
   | "Manuscript"
-  | "Work in progress"
   | "Poster"
   /** Adjunct proceedings. The venue names it, so the type label is not printed. */
   | "Adjunct"
@@ -148,7 +147,7 @@ export const WORKS: Work[] = [
       "Whose Preferences Survive When LLM Agents Negotiate a Shared Space?",
     short: "Whose Preferences",
     year: 2027,
-    type: "Work in progress",
+    type: "Manuscript",
     areas: ["society", "ai", "decisions"],
     methods: ["llm", "sim", "survey"],
     status: "In preparation for ACL 2027",
@@ -166,7 +165,7 @@ export const WORKS: Work[] = [
     type: "Manuscript",
     areas: ["ai", "decisions"],
     methods: ["llm", "eval"],
-    status: "Manuscript in preparation",
+    status: "In preparation",
     authors: [
       { name: "Alex Wilf" },
       { name: "Jacqueline He" },
@@ -198,7 +197,7 @@ export const WORKS: Work[] = [
     type: "Manuscript",
     areas: ["ai", "decisions"],
     methods: ["llm", "eval"],
-    status: "To be submitted to TMLR",
+    status: "In preparation for TMLR",
     arxiv: "2607.18360",
     authors: [
       { name: "Kayoon Kim", self: true },
