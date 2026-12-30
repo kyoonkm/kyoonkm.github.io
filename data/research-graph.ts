@@ -94,8 +94,6 @@ export interface Work {
    * there is nothing to open and the row renders as plain text.
    */
   href?: string;
-  /** Link text for an external `href` on /publications. Defaults to "Proceedings (PDF)". */
-  hrefLabel?: string;
   sample?: boolean;
 }
 
@@ -185,8 +183,6 @@ export const WORKS: Work[] = [
     ],
     summary:
       "Finds a trusted citation for any paper, or checks a whole bibliography against hundreds of millions of real papers.",
-    href: "https://opencite.io",
-    hrefLabel: "opencite.io",
   },
   {
     id: "hallmark",
