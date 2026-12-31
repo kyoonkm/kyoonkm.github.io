@@ -20,6 +20,8 @@ export interface ProjectLink {
 
 export interface ProjectFigure {
   src: string;
+  /** Still for an .mp4 `src`, which plays as a silent loop. */
+  poster?: string;
   width: number;
   height: number;
   /** Printed under the figure, after its bold label ("Figure 2."). */
@@ -560,7 +562,7 @@ export const PROJECTS: Project[] = [
       {
         heading: "From analysis to archive",
         paragraphs: [
-          "I presented our policy recommendations at International Open Data Day 2021, supported by the Open Knowledge Foundation and the Ministry of the Interior and Safety. The project was donated to the National Public Library of Korea as a digital record of the crisis, the library's first non-governmental digital archive entry.",
+          "I presented our policy recommendations at International Open Data Day 2021 (Figure 5), supported by the Open Knowledge Foundation and the Ministry of the Interior and Safety. The project was donated to the National Public Library of Korea as a digital record of the crisis, the library's first non-governmental digital archive entry.",
         ],
       },
     ],
@@ -601,6 +603,16 @@ export const PROJECTS: Project[] = [
         caption:
           "Daily new cases in Seoul. Each red dot is an event we linked to its news coverage; six are labeled.",
         alt: "Line chart of daily cases in Seoul with 18 marked events.",
+      },
+      {
+        src: "/images/projects/covid_talk.mp4",
+        poster: "/images/projects/covid_talk_poster.webp",
+        width: 1576,
+        height: 886,
+        label: "Figure 5.",
+        caption:
+          "Our team's talk at Open Data Day in Korea 2021, demonstrating the interactive version of Figure 4 (no sound).",
+        alt: "Video of a presenter in a face mask at a microphone, beside a slide where a cursor moves over a chart of daily cases in Seoul.",
       },
     ],
     links: [

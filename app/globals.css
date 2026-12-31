@@ -1086,6 +1086,14 @@ a.rn-ti:hover {
   background: var(--bg);
 }
 
+.rn-hero-fig video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
 .rn-figcap,
 .rn-hero-fig figcaption {
   font-size: 13px;

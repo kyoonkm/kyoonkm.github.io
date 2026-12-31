@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Zoom from 'react-medium-image-zoom';
 import 'react-medium-image-zoom/dist/styles.css';
@@ -73,19 +74,53 @@ function VenueTable({ table }: { table: ProjectTable }) {
   );
 }
 
+/**
+ * A silent loop. It starts from script so that readers who ask for reduced
+ * motion get the poster and the controls instead.
+ */
+function Clip({ figure }: { figure: ProjectFigure }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    video.muted = true;
+    video.play().catch(() => {});
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={figure.src}
+      poster={figure.poster}
+      width={figure.width}
+      height={figure.height}
+      aria-label={figure.alt}
+      muted
+      loop
+      playsInline
+      controls
+      preload="metadata"
+    />
+  );
+}
+
 function Figure({ figure }: { figure: ProjectFigure }) {
   return (
     <figure className="rn-hero-fig is-figure">
-      <Zoom>
-        <img
-          src={figure.src}
-          alt={figure.alt}
-          width={figure.width}
-          height={figure.height}
-          loading="lazy"
-          decoding="async"
-        />
-      </Zoom>
+      {figure.src.endsWith('.mp4') ? (
+        <Clip figure={figure} />
+      ) : (
+        <Zoom>
+          <img
+            src={figure.src}
+            alt={figure.alt}
+            width={figure.width}
+            height={figure.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </Zoom>
+      )}
       <figcaption>
         <b>{figure.label}</b> {figure.caption}
       </figcaption>
